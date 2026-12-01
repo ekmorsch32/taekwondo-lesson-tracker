@@ -1,9 +1,5 @@
 /**
  * A block of private lessons that belongs to one student.
- *
- * Lessons left is always calculated as (size - lessonsUsed); it is never
- * stored, so the two numbers can't drift out of sync.
- *
  * Money is stored in whole dollars.
  */
 public class LessonPackage {
@@ -33,12 +29,12 @@ public class LessonPackage {
         this.paid = paid;
     }
 
-    /** Lessons still available in this package. */
+    // Lessons still available in this package
     public int getLessonsLeft() {
         return size - lessonsUsed;
     }
 
-    /** True when every lesson in the package has been used. */
+    // True when every lesson in the package has been used
     public boolean isUsedUp() {
         return getLessonsLeft() == 0;
     }
@@ -85,7 +81,7 @@ public class LessonPackage {
         return paid;
     }
 
-    /** One-line summary, e.g. "#3: 7 of 10 lessons left, $450, PAID". */
+    // One-line summary, e.g. "#3: 7 of 10 lessons left, $450, PAID"
     @Override
     public String toString() {
         return "#" + id + ": " + getLessonsLeft() + " of " + size + " lessons left, $"
