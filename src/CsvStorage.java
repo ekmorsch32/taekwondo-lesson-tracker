@@ -8,13 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Saves and loads tracker data using two CSV files:
+ * Saves and loads tracker data in two CSV files:
  *
  *   students.csv   id,name,contact
  *   packages.csv   id,studentId,size,price,lessonsUsed,paid
- *
- * Each save writes to a ".tmp" file first and then renames it over the real
- * file, so a crash in the middle of saving can't leave a half-written file.
  */
 public class CsvStorage {
 
@@ -31,11 +28,8 @@ public class CsvStorage {
         this.packagesFile = dataDir.resolve("packages.csv");
     }
 
-    /**
-     * Loads all saved data. Missing files are fine (first run) and give an
-     * empty tracker. A badly formatted line stops the load with an error
-     * naming the file and line, so bad data is never silently dropped.
-     */
+    // Missing files just mean first run, so we return an empty tracker
+    // A bad line stops the load so we never silently drop data
     public LessonTracker load() throws IOException {
         LessonTracker tracker = new LessonTracker();
 
@@ -68,7 +62,7 @@ public class CsvStorage {
         return tracker;
     }
 
-    /** Writes all students and packages to the two CSV files. */
+    // Writes all students and packages to the two CSV files
     public void save(LessonTracker tracker) throws IOException {
         Files.createDirectories(dataDir);
 
@@ -89,11 +83,10 @@ public class CsvStorage {
         writeSafely(packagesFile, packageLines);
     }
 
-    // ---------------------------------------------------------------
-    // Helpers
-    // ---------------------------------------------------------------
 
-    /** One data line from a CSV file, remembered with its line number. */
+    // Helpers
+
+    // One data line from a CSV file, remembered with its line number
     private static class CsvRow {
         final Path file;
         final int lineNumber;
@@ -110,7 +103,7 @@ public class CsvStorage {
         }
     }
 
-    /** Reads every data line (skipping the header and blank lines). */
+    // Reads every data line (skipping the header and blank lines)
     private List<CsvRow> readRows(Path file, int expectedFields) throws IOException {
         List<CsvRow> rows = new ArrayList<>();
         if (!Files.exists(file)) {
