@@ -38,6 +38,9 @@ I teach Taekwondo private lessons, and I struggle to keep track of each student'
 ## How to Run
 
 ```bash
+git clone https://github.com/ekmorsch32/taekwondo-lesson-tracker.git
+cd taekwondo-lesson-tracker
+mkdir -p out
 javac src/*.java -d out
 java -cp out Main
 ```
@@ -50,7 +53,16 @@ java -cp out TestRunner
 ```
 
 Each test prints PASS or FAIL, followed by a summary line. The program exits with code 1 if any test fails.
+
 ## Roadmap
+1. Set up the project
+2. Create data classes
+3. Build the main menu
+4. Add students and packages
+5. Log lessons and record payments
+6. View student status
+7. Save to CSV and load from CSV
+8. Test and finish
 
 ## Demo
 
