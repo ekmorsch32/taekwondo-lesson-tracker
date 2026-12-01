@@ -32,6 +32,7 @@ public class TestRunner {
         testSaveAndLoadRoundTrip();
         testLoadFromEmptyFolder();
         testLoadRejectsBadFile();
+        testLowLessonWarning();
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -40,9 +41,7 @@ public class TestRunner {
         }
     }
 
-    // ---------------------------------------------------------------
     // Tests
-    // ---------------------------------------------------------------
 
     private static void testNewPackageStartsFullAndUnpaid() {
         LessonTracker t = new LessonTracker();
@@ -200,9 +199,20 @@ public class TestRunner {
         }
     }
 
-    // ---------------------------------------------------------------
-    // Tiny test helpers
-    // ---------------------------------------------------------------
+    private static void testLowLessonWarning() {
+        LessonTracker t = new LessonTracker();
+        Student s = t.addStudent("Jordan Lee", "");
+        LessonPackage p = t.createPackage(s.getId(), 3, 100);
+        t.setPaid(s.getId(), p.getId(), true);
+        check("3 lessons left is not low", !p.isLow());
+        t.logLesson(s.getId());
+        check("2 lessons left is low", p.isLow());
+        t.logLesson(s.getId());
+        t.logLesson(s.getId());
+        check("0 lessons left is not 'low' (it's used up)", !p.isLow());
+    }
+
+    // Test helpers
 
     private static void check(String name, boolean condition) {
         if (condition) {
