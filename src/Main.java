@@ -43,9 +43,7 @@ public class Main {
         new Main(storage, tracker).run();
     }
 
-    // ---------------------------------------------------------------
     // Menu loop
-    // ---------------------------------------------------------------
 
     public void run() {
         System.out.println("=== Taekwondo Lesson Tracker ===");
@@ -85,10 +83,8 @@ public class Main {
         System.out.println("0) Exit");
     }
 
-    // ---------------------------------------------------------------
     // Menu actions
-    // ---------------------------------------------------------------
-
+    
     private void addStudent() {
         String name = readLine("Student name: ");
         String contact = readLine("Contact info (phone/email, optional): ");
@@ -123,6 +119,9 @@ public class Main {
                 + p.getLessonsLeft() + " of " + p.getSize() + " lessons left in package #" + p.getId() + ".");
         if (p.isUsedUp()) {
             System.out.println("That was the last lesson in this package.");
+        } else if (p.isLow()) {
+            System.out.println("! Running low: only " + p.getLessonsLeft()
+            + " lesson(s) left. Time to offer a new package.");
         }
     }
 
@@ -171,8 +170,11 @@ public class Main {
             System.out.println("No lessons left. Create a new package to continue.");
         } else {
             System.out.println("Active package: " + active.getLessonsLeft() + " of " + active.getSize()
-                    + " lessons left - " + (active.isPaid() ? "PAID" : "UNPAID")
-                    + " ($" + active.getPrice() + ")");
+                + " lessons left - " + (active.isPaid() ? "PAID" : "UNPAID")
+                + " ($" + active.getPrice() + ")");
+            if (active.isLow()) {                                  
+                System.out.println("! Running low on lessons.");
+            }
         }
 
         if (!student.getPackages().isEmpty()) {
@@ -194,16 +196,15 @@ public class Main {
         }
     }
 
-    // ---------------------------------------------------------------
     // Helpers
-    // ---------------------------------------------------------------
 
     private String shortStatus(Student s) {
         LessonPackage active = s.getActivePackage();
         if (active == null) {
             return "no lessons left";
         }
-        return active.getLessonsLeft() + " lessons left, " + (active.isPaid() ? "paid" : "UNPAID");
+        return active.getLessonsLeft() + " lessons left, " + (active.isPaid() ? "paid" : "UNPAID")
+            + (active.isLow() ? " - LOW" : "");
     }
 
     /**
