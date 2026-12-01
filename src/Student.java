@@ -25,7 +25,7 @@ public class Student {
         this.contact = contact == null ? "" : contact.trim();
     }
 
-    /** Adds a package to the end of this student's list. */
+    // Adds a package to the end of this student's list
     public void addPackage(LessonPackage lessonPackage) {
         if (lessonPackage.getStudentId() != id) {
             throw new IllegalArgumentException("Package #" + lessonPackage.getId()
@@ -54,7 +54,7 @@ public class Student {
         return null;
     }
 
-    /** Read-only view of the packages, oldest first. */
+    // Read-only view of the packages, oldest first
     public List<LessonPackage> getPackages() {
         return Collections.unmodifiableList(packages);
     }
