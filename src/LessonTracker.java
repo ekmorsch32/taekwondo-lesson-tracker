@@ -23,11 +23,9 @@ public class LessonTracker {
     private int nextStudentId = 1;
     private int nextPackageId = 1;
 
-    // ---------------------------------------------------------------
     // Main actions
-    // ---------------------------------------------------------------
 
-    /** Adds a new student and gives them the next ID number. */
+    // Adds a new student and gives them the next ID number
     public Student addStudent(String name, String contact) {
         String cleanName = cleanText(name, "Name", true);
         String cleanContact = cleanText(contact, "Contact info", false);
@@ -37,7 +35,7 @@ public class LessonTracker {
         return student;
     }
 
-    /** Creates a new, unpaid package for a student. */
+    // Creates a new, unpaid package for a student
     public LessonPackage createPackage(int studentId, int size, int price) {
         Student student = requireStudent(studentId);
         LessonPackage lessonPackage = new LessonPackage(nextPackageId, studentId, size, price, 0, false);
@@ -74,16 +72,14 @@ public class LessonTracker {
         return lessonPackage;
     }
 
-    // ---------------------------------------------------------------
     // Looking things up
-    // ---------------------------------------------------------------
 
-    /** Returns the student with this ID, or null. */
+    // Returns the student with this ID, or null
     public Student getStudent(int studentId) {
         return students.get(studentId);
     }
 
-    /** Returns the student with this ID, or throws if there isn't one. */
+    // Returns the student with this ID, or throws if there isn't one
     public Student requireStudent(int studentId) {
         Student student = students.get(studentId);
         if (student == null) {
@@ -92,12 +88,12 @@ public class LessonTracker {
         return student;
     }
 
-    /** All students, in the order they were added. */
+    // All students, in the order they were added
     public List<Student> getAllStudents() {
         return new ArrayList<>(students.values());
     }
 
-    /** Students whose name contains the search text (not case-sensitive). */
+    // Students whose name contains the search text (not case-sensitive)
     public List<Student> findStudentsByName(String query) {
         String needle = query == null ? "" : query.trim().toLowerCase();
         List<Student> matches = new ArrayList<>();
@@ -109,11 +105,9 @@ public class LessonTracker {
         return matches;
     }
 
-    // ---------------------------------------------------------------
     // Used by CsvStorage when loading saved data
-    // ---------------------------------------------------------------
 
-    /** Puts a saved student back, keeping their original ID. */
+    // Puts a saved student back, keeping their original ID
     void restoreStudent(Student student) {
         if (students.containsKey(student.getId())) {
             throw new IllegalArgumentException("Duplicate student ID " + student.getId() + ".");
@@ -124,7 +118,7 @@ public class LessonTracker {
         nextStudentId = Math.max(nextStudentId, student.getId() + 1);
     }
 
-    /** Puts a saved package back on its student, keeping its original ID. */
+    // Puts a saved package back on its student, keeping its original ID
     void restorePackage(LessonPackage lessonPackage) {
         if (packageIds.contains(lessonPackage.getId())) {
             throw new IllegalArgumentException("Duplicate package ID " + lessonPackage.getId() + ".");
@@ -139,9 +133,7 @@ public class LessonTracker {
         nextPackageId = Math.max(nextPackageId, lessonPackage.getId() + 1);
     }
 
-    // ---------------------------------------------------------------
     // Helpers
-    // ---------------------------------------------------------------
 
     /**
      * Trims text and checks it's safe to store in a CSV file.
