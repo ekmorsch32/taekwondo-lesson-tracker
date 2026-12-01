@@ -62,7 +62,9 @@ Each test prints PASS or FAIL, followed by a summary line. The program exits wit
 5. Log lessons and record payments
 6. View student status
 7. Save to CSV and load from CSV
-8. Test and finish
+8. Test
+9. Add schedule feature
+    - Low-lesson warning for students with 2 or fewer lessons left
 
 ## Demo
 
