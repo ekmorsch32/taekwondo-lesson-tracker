@@ -45,13 +45,6 @@ javac src/*.java -d out
 java -cp out Main
 ```
 
-## How to Run Tests
-
-```bash
-javac src/*.java -d out
-java -cp out TestRunner
-```
-
 Each test prints PASS or FAIL, followed by a summary line. The program exits with code 1 if any test fails.
 
 ## Roadmap
