@@ -47,7 +47,7 @@ java -cp out Main
 
 ## How to Run Tests
 
-```
+```bash
 javac src/*.java -d out
 java -cp out TestRunner
 ```
