@@ -4,6 +4,8 @@
  */
 public class LessonPackage {
 
+    public static final int LOW_THRESHOLD = 2;
+    
     private final int id;
     private final int studentId;
     private final int size;     // total lessons in the package
@@ -37,6 +39,11 @@ public class LessonPackage {
     // True when every lesson in the package has been used
     public boolean isUsedUp() {
         return getLessonsLeft() == 0;
+    }
+
+    // True when lessons are running low but not yet gone
+    public boolean isLow() {
+    return !isUsedUp() && getLessonsLeft() <= LOW_THRESHOLD;
     }
 
     /**
